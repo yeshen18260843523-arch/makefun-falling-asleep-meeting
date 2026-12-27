@@ -1,28 +1,29 @@
-"""Recovering gracefully from a meeting-room power nap."""
+"""A tiny stage for one very committed blink."""
 
-WAKE_UP_LINE = (
-    "Sorry, I wasn't sleeping — I was buffering the Q3 forecast "
-    "in high resolution behind my eyelids."
+from pathlib import Path
+
+APPLAUSE_FROM_THE_SUBCONSCIOUS = (
+    "Sorry, that wasn't snoring — it was my subconscious applauding "
+    "the agenda in slow motion while I took a very committed blink."
 )
 
 
-def excuse_on_waking() -> str:
-    parts = ["Sorry, I wasn't sleeping — I was buffering the Q3 forecast",
-             "in high resolution behind my eyelids."]
-    assembled = " ".join(parts)
-    return assembled if assembled == WAKE_UP_LINE else WAKE_UP_LINE
+def deliver_the_excuse() -> str:
+    if (
+        "\n" in APPLAUSE_FROM_THE_SUBCONSCIOUS
+        or not 1 <= len(APPLAUSE_FROM_THE_SUBCONSCIOUS) <= 160
+        or "http" in APPLAUSE_FROM_THE_SUBCONSCIOUS.lower()
+        or "www" in APPLAUSE_FROM_THE_SUBCONSCIOUS.lower()
+    ):
+        raise ValueError("That blink outgrew its one-line alibi.")
+    landing_pad = Path("/output")
+    landing_pad.mkdir(parents=True, exist_ok=True)
+    (landing_pad / "entry.txt").write_text(
+        APPLAUSE_FROM_THE_SUBCONSCIOUS + "\n", encoding="utf-8"
+    )
+    print(APPLAUSE_FROM_THE_SUBCONSCIOUS)
+    return APPLAUSE_FROM_THE_SUBCONSCIOUS
 
 
-def emit(text: str) -> None:
-    if len(text) > 160 or "\n" in text or "\r" in text:
-        raise ValueError("wake-up excuse must fit on a single 160-character line")
-    print(text)
-    try:
-        handle = open("/output/entry.txt", "w", encoding="utf-8")
-    except OSError:
-        return
-    with handle:
-        handle.write(text + "\n")
-
-
-emit(excuse_on_waking())
+if __name__ == "__main__":
+    deliver_the_excuse()
